@@ -5,7 +5,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        List<Video> _videos = new List<Video>();
+        List<Video> videos = new List<Video>();
 
         Video video0 = new Video("I code this project today or buy a bugatti to someone", "Mr. Beast", 3600);
         Comment comment00 = new Comment("Bruno", "Bro chose the hardest side quest 💀");
@@ -25,9 +25,9 @@ class Program
         Comment comment22 = new Comment("Brent", "The recipe said preheat, not detonate 😭");
 
 
-        _videos.Add(video0);
-        _videos.Add(video1);
-        _videos.Add(video2);
+        videos.Add(video0);
+        videos.Add(video1);
+        videos.Add(video2);
 
         video0.AddComment(comment00);
         video0.AddComment(comment01);
@@ -41,7 +41,7 @@ class Program
         video2.AddComment(comment21);
         video2.AddComment(comment22);
 
-        foreach (Video video in _videos)
+        foreach (Video video in videos)
         {
             video.Display();
 
