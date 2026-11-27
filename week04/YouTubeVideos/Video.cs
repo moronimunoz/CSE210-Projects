@@ -19,7 +19,7 @@ public class Video
     //Methods to return the representations
     public void Display()
     {
-        Console.WriteLine($"Video:{_title} | {_author} | {_length} seg.");
+        Console.WriteLine($"\n\n'{_title}'\n{_author} - {_length} seg.\n");
     }
 
     public void AddComment(Comment comment)
