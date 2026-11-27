@@ -30,9 +30,12 @@ public class Fraction
         return _top;
     }
 
-    public void SetTop(int top)
+    public void SetTop(int top, int PassWord)
     {
-        _top = top;
+        if (PassWord == 1000)
+        {
+            _top = top;
+        }
     }
 
     public int GetBottom()
@@ -40,9 +43,12 @@ public class Fraction
         return _bottom;
     }
 
-    public void SetBottom(int bottom)
+    public void SetBottom(int bottom, int PassWord)
     {
-        _bottom = bottom;
+        if (PassWord == 1000)
+        {
+            _bottom = bottom;
+        }
     }
 
     //Methods to return the representations
