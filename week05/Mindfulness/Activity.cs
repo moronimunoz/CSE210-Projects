@@ -12,8 +12,15 @@ public class Activity
     {
         _name = name;
         _description = description;
-        _duration = 0;
+        _duration = 0; //Duration will be set by the user in the DisplayStartingMessage method
     }
+
+
+    /*Mantein the encapsulation of the _duration
+    variable private field by providing public
+    getter method for it. This allows other classes
+    to access the values of these fields without
+    directly modifying them.*/
 
     public int GetDuration()
     {
@@ -31,8 +38,7 @@ public class Activity
 
         Console.Write("How long, in seconds, would you like for your session? ");
 
-        while (!int.TryParse(Console.ReadLine(), out _duration)
-               || _duration <= 0)
+        while (!int.TryParse(Console.ReadLine(), out _duration) || _duration <= 0)
         {
             Console.Write("Please enter a positive number: ");
         }
