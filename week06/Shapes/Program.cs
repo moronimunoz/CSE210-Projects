@@ -13,7 +13,7 @@ class Program
         foreach (Shape shape in shapes)
         {
             Console.WriteLine($"Color: {shape.GetColor()}");
-            Console.WriteLine(shape.GetArea());
+            Console.WriteLine($"Area: {shape.GetArea()}");
             Console.WriteLine();
         }
     }
