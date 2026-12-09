@@ -1,23 +1,23 @@
-
 using System;
 
-public class Goal
+public abstract class Goal
 {
     private string _shortName;
     private string _description;
     private int _points;
 
-    public Goal(string shortName, string description, int points)
+    public Goal(string name, string description, int points)
     {
-        _shortName = shortName;
+        _shortName = name;
         _description = description;
         _points = points;
     }
+
     public string GetName()
     {
         return _shortName;
     }
-    
+
     public string GetDescription()
     {
         return _description;
@@ -28,21 +28,23 @@ public class Goal
         return _points;
     }
 
-    public virtual void RecordEvent()
+    // Puntos extra que se ganan al completar la meta (solo ChecklistGoal tiene bonus).
+    public virtual int GetBonus()
     {
+        return 0;
     }
 
-    public virtual bool IsComplete()
+    public abstract void RecordEvent();
+
+    public abstract bool IsComplete();
+
+    // Texto que se muestra al listar: "[X] Nombre (Descripcion)"
+    public virtual string GetDetailsString()
     {
-        return false;
+        string box = IsComplete() ? "X" : " ";
+        return $"[{box}] {_shortName} ({_description})";
     }
 
-    public virtual string GetDatailsString()
-    {
-        return _shortName;
-    }
-    public virtual string GetStringRepresentation()
-    {
-        return _shortName;
-    }
+    // Texto que se guarda en el archivo.
+    public abstract string GetStringRepresentation();
 }

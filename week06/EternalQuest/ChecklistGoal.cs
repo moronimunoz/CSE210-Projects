@@ -1,4 +1,3 @@
-
 using System;
 
 public class ChecklistGoal : Goal
@@ -7,16 +6,34 @@ public class ChecklistGoal : Goal
     private int _target;
     private int _bonus;
 
-    public ChecklistGoal(string name, string description, int points, int target, int bonus) : base(name, description, points)
+    public ChecklistGoal(string name, string description, int points, int target, int bonus)
+        : base(name, description, points)
     {
         _target = target;
-        _amountCompleted = 0;
         _bonus = bonus;
+        _amountCompleted = 0;
+    }
+
+    // Constructor usado al cargar desde archivo.
+    public ChecklistGoal(string name, string description, int points, int target, int bonus, int amountCompleted)
+        : base(name, description, points)
+    {
+        _target = target;
+        _bonus = bonus;
+        _amountCompleted = amountCompleted;
+    }
+
+    public override int GetBonus()
+    {
+        return _bonus;
     }
 
     public override void RecordEvent()
     {
-        _amountCompleted++;
+        if (_amountCompleted < _target)
+        {
+            _amountCompleted++;
+        }
     }
 
     public override bool IsComplete()
@@ -26,10 +43,12 @@ public class ChecklistGoal : Goal
 
     public override string GetDetailsString()
     {
-        return $"Target: {_target}, Bonus: {_bonus}";
+        return $"{base.GetDetailsString()} -- Completed {_amountCompleted}/{_target} times";
     }
+
+    // Formato: puntos,bonus,target,cantidadCompletada
     public override string GetStringRepresentation()
     {
-        return $"[{(IsComplete() ? " " : "X")}]{GetName()} ({GetDescription()}) - {GetPoints()} points - Completed {_amountCompleted}/{_target} times";
+        return $"ChecklistGoal:{GetName()},{GetDescription()},{GetPoints()},{_bonus},{_target},{_amountCompleted}";
     }
 }

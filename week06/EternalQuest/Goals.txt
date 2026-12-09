@@ -1,0 +1,2 @@
+10000
+SimpleGoal:Capacitation PFJ,Make a capacitation about the book "PFJ",10000,True
